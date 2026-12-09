@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperBikes | Las Motos Más Rápidas del Mundo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter y Orbitron para un toque futurista/racing -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        racing: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#ef4444',
+                            dark: '#090d16',
+                            card: '#111827',
+                            accent: '#3b82f6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-red-500 selection:text-white overflow-x-hidden">
+
+    <!-- Notificación Flotante (Reemplazo seguro de alert()) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 border border-red-500/50 text-white px-5 py-4 rounded-xl shadow-2xl flex items-center space-x-3 max-w-sm">
+            <div id="toast-icon" class="text-red-500 text-xl">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div>
+                <h4 id="toast-title" class="font-bold text-sm">Notificación</h4>
+                <p id="toast-message" class="text-xs text-slate-300 mt-0.5">Acción completada con éxito.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de Navegación -->
+    <header class="fixed top-0 w-full z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 to-orange-500 flex items-center justify-center shadow-lg shadow-red-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fas fa-bolt text-white text-xl"></i>
+                    </div>
+                    <span class="font-racing font-black text-xl sm:text-2xl tracking-wider text-white">
+                        HYPER<span class="text-red-500">BIKES</span>
+                    </span>
+                </a>
+
+                <!-- Menú Escritorio -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#catalogo" class="text-sm font-semibold text-slate-300 hover:text-red-400 transition-colors">Top Velocidad</a>
+                    <a href="#ilustraciones" class="text-sm font-semibold text-slate-300 hover:text-red-400 transition-colors">Ilustraciones</a>
+                    <a href="#videos" class="text-sm font-semibold text-slate-300 hover:text-red-400 transition-colors">Videos en Acción</a>
+                    <a href="#descargas" class="text-sm font-semibold text-slate-300 hover:text-red-400 transition-colors">Descargas</a>
+                    <a href="#ayuda" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold transition-all shadow-lg shadow-red-600/20">
+                        <i class="fas fa-life-ring mr-1.5"></i> Ayuda
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" class="md:hidden p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:text-white focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#catalogo" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-800">Top Velocidad</a>
+            <a href="#ilustraciones" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-800">Ilustraciones</a>
+            <a href="#videos" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-800">Videos en Acción</a>
+            <a href="#descargas" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-200 hover:bg-slate-800">Descargas</a>
+            <a href="#ayuda" class="block px-4 py-3 rounded-xl text-base font-bold bg-red-600/20 text-red-400 border border-red-500/30">Centro de Ayuda</a>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+        <!-- Fondo Decorativo -->
+        <div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-red-600 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 -left-24 w-96 h-96 bg-blue-600 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-widest">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                        <span>Ingeniería Extrema • +400 KM/H</span>
+                    </div>
+                    <h1 class="font-racing text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white">
+                        ROMPIENDO LA BARRERA DEL <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-orange-400 to-yellow-500">VIENTO</span>
+                    </h1>
+                    <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Explora las motocicletas más veloces jamás construidas por el ser humano. Desde prototipos sobrealimentados de circuito hasta leyendas de producción homologadas para la calle.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                        <a href="#catalogo" class="px-8 py-4 rounded-xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-orange-500 text-white font-bold text-sm uppercase tracking-wider shadow-xl shadow-red-600/25 transition-all transform hover:-translate-y-0.5 text-center">
+                            Explorar Máquinas <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#videos" class="px-8 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm uppercase tracking-wider transition-all text-center">
+                            <i class="fas fa-play-circle text-red-500 mr-2"></i> Ver Videos
+                        </a>
+                    </div>
+
+                    <!-- Estadísticas Rápidas -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800/80">
+                        <div>
+                            <p class="font-racing text-2xl sm:text-3xl font-black text-white">400<span class="text-red-500 text-lg">+</span></p>
+                            <p class="text-xs text-slate-400 uppercase font-semibold mt-1">Km/h Récord Pista</p>
+                        </div>
+                        <div>
+                            <p class="font-racing text-2xl sm:text-3xl font-black text-white">310<span class="text-red-500 text-lg">HP</span></p>
+                            <p class="text-xs text-slate-400 uppercase font-semibold mt-1">Potencia Máxima</p>
+                        </div>
+                        <div>
+                            <p class="font-racing text-2xl sm:text-3xl font-black text-white">2.5<span class="text-red-500 text-lg">s</span></p>
+                            <p class="text-xs text-slate-400 uppercase font-semibold mt-1">0 a 100 km/h</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ilustración Hero Interactiva (SVG Vectorial Personalizado) -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-gradient-to-b from-slate-900 to-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-2xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-racing text-slate-400">MODELO: SUPERBIKE EN MERCADO</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20">PRODUCCIÓN 2026</span>
+                        </div>
+                        
+                        <!-- Fotografía Real de Superbike Deportiva en el Mercado -->
+                        <div class="w-full py-2">
+                            <div class="relative overflow-hidden rounded-2xl border border-slate-800 shadow-[0_15px_25px_rgba(239,68,68,0.2)] aspect-[16/10] bg-slate-950">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=80" 
+                                    alt="Ducati Panigale Superbike en el mercado"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/900x560/0f172a/ef4444?text=Superbike+En+Mercado';"
+                                    class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-500"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-3 left-3 right-3 flex justify-between items-center text-[11px] font-racing">
+                                    <span class="text-white bg-slate-950/75 px-2.5 py-1 rounded-lg border border-slate-700/70">DUCATI PANIGALE V4</span>
+                                    <span class="text-red-400 bg-slate-950/75 px-2.5 py-1 rounded-lg border border-red-500/30">EN CONCESIONARIOS</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Medidor de Velocidad Interactivo -->
+                        <div class="mt-4 bg-slate-950/90 p-4 rounded-2xl border border-slate-800">
+                            <div class="flex justify-between text-xs font-bold mb-2">
+                                <span class="text-slate-400">SIMULADOR DE ACELERACIÓN</span>
+                                <span id="speed-readout" class="font-racing text-red-500 text-sm">0 KM/H</span>
+                            </div>
+                            <input type="range" id="throttle-slider" min="0" max="400" value="0" class="w-full accent-red-500 cursor-pointer h-2 bg-slate-800 rounded-lg">
+                            <div class="flex justify-between text-[10px] text-slate-500 mt-1 font-racing">
+                                <span>RALENTÍ</span>
+                                <span>200 KM/H</span>
+                                <span>400 KM/H (MÁX)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Catálogo: Top Motos Más Rápidas -->
+    <section id="catalogo" class="py-20 bg-slate-900/50 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-red-500 font-bold text-xs uppercase tracking-widest">Ranking Oficial</span>
+                    <h2 class="font-racing text-3xl sm:text-4xl font-black text-white mt-1">LAS REINAS DE LA VELOCIDAD</h2>
+                </div>
+                
+                <!-- Filtros por Categoría -->
+                <div class="flex flex-wrap gap-2" id="filter-buttons">
+                    <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-red-600 text-white transition-all">Todas</button>
+                    <button data-filter="pista" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Solo Pista</button>
+                    <button data-filter="calle" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Homologadas Calle</button>
+                    <button data-filter="electrica" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Eléctricas</button>
+                </div>
+            </div>
+
+            <!-- Grid de Motos -->
+            <div id="bikes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Se llena dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Ilustraciones Técnicas y Blueprints -->
+    <section id="ilustraciones" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-blue-400 font-bold text-xs uppercase tracking-widest">Arte Vectorial & Ingeniería</span>
+                <h2 class="font-racing text-3xl sm:text-4xl font-black text-white mt-2">ILUSTRACIONES AERODINÁMICAS</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">
+                    Analiza la silueta, distribución de pesos y componentes clave que permiten a estas máquinas mantener la estabilidad a más de 350 km/h.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Ilustración 1: Esquema Aerodinámico -->
+                <div class="bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-800 hover:border-blue-500/40 transition-all">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-racing font-bold text-lg text-white">01. Túnel de Viento & Carga Aerodinámica</h3>
+                        <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold">SVG Blueprint</span>
+                    </div>
+                    <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800/80">
+                        <svg viewBox="0 0 500 240" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Cuadrícula técnica -->
+                            <defs>
+                                <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+                                    <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#1e293b" stroke-width="1"/>
+                                </pattern>
+                            </defs>
+                            <rect width="500" height="240" fill="url(#grid)" />
+                            
+                            <!-- Flujo de aire superior -->
+                            <path d="M 20 70 C 150 70, 220 35, 320 45 C 400 53, 440 85, 480 90" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                            <polygon points="480,90 470,85 472,95" fill="#38bdf8"/>
+                            
+                            <!-- Flujo de aire inferior -->
+                            <path d="M 20 110 C 160 110, 240 80, 350 95 C 420 105, 450 125, 480 130" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+                            <polygon points="480,130 470,125 472,135" fill="#ef4444"/>
+
+                            <!-- Silueta Minimalista de Moto -->
+                            <circle cx="130" cy="175" r="35" fill="none" stroke="#94a3b8" stroke-width="3"/>
+                            <circle cx="370" cy="175" r="35" fill="none" stroke="#94a3b8" stroke-width="3"/>
+                            <path d="M 110 120 L 210 115 L 280 90 L 365 120 L 340 160 L 180 160 Z" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+                            
+                            <!-- Vector Downforce -->
+                            <line x1="335" y1="65" x2="335" y2="108" stroke="#facc15" stroke-width="3"/>
+                            <polygon points="335,112 329,102 341,102" fill="#facc15"/>
+                            <text x="275" y="55" fill="#facc15" font-size="11" font-family="monospace" font-weight="bold">DOWNFORCE +45KG</text>
+                        </svg>
+                    </div>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-4 leading-relaxed">
+                        Los alerones laterales generan hasta 45 kg de carga aerodinámica en el eje delantero a 300 km/h, evitando el levantamiento de la rueda (wheelie) y maximizando la tracción.
+                    </p>
+                </div>
+
+                <!-- Ilustración 2: Diagrama de Motor Sobrealimentado -->
+                <div class="bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-800 hover:border-red-500/40 transition-all">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-racing font-bold text-lg text-white">02. Compresor Centrífugo de Alta Presión</h3>
+                        <span class="px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-xs font-bold">Esquema Mecánico</span>
+                    </div>
+                    <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800/80">
+                        <svg viewBox="0 0 500 240" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="500" height="240" fill="url(#grid)" />
+                            
+                            <!-- Turbina / Impulsor -->
+                            <circle cx="140" cy="120" r="55" fill="#0f172a" stroke="#ef4444" stroke-width="4"/>
+                            <circle cx="140" cy="120" r="20" fill="#ef4444"/>
+                            <path d="M 140 65 L 140 175 M 85 120 L 195 120 M 101 81 L 179 159 M 179 81 L 101 159" stroke="#f87171" stroke-width="2"/>
+                            
+                            <!-- Ducto de Admisión hacia Cilindros -->
+                            <path d="M 195 100 L 290 100 L 290 140 L 195 140 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="205" y="124" fill="#38bdf8" font-size="10" font-family="monospace" font-weight="bold">AIRE 2.4 BAR</text>
+
+                            <!-- Bloque de 4 Cilindros -->
+                            <rect x="290" y="75" width="140" height="90" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+                            <rect x="305" y="90" width="22" height="60" rx="4" fill="#ef4444" opacity="0.8"/>
+                            <rect x="335" y="90" width="22" height="60" rx="4" fill="#f97316" opacity="0.8"/>
+                            <rect x="365" y="90" width="22" height="60" rx="4" fill="#ef4444" opacity="0.8"/>
+                            <rect x="395" y="90" width="22" height="60" rx="4" fill="#f97316" opacity="0.8"/>
+                            
+                            <text x="85" y="205" fill="#94a3b8" font-size="11" font-family="monospace">130,000 RPM IMPULSOR</text>
+                            <text x="300" y="205" fill="#ef4444" font-size="11" font-family="monospace" font-weight="bold">310 HP @ 14,000 RPM</text>
+                        </svg>
+                    </div>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-4 leading-relaxed">
+                        El impulsor gira hasta 9.2 veces más rápido que el cigüeñal del motor, bombeando más de 200 litros de aire por segundo hacia la cámara de combustión.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Simulador Animado de Aerodinámica (Túnel de Viento Interactivo) -->
+            <div class="mt-10 bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                            <span>Laboratorio Interactivo en Tiempo Real</span>
+                        </div>
+                        <h3 class="font-racing text-xl sm:text-2xl font-black text-white">03. Simulador Animado de Túnel de Viento</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button id="toggle-winglets-btn" onclick="toggleWinglets()" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-cyan-600/20">
+                            <i class="fas fa-fighter-jet mr-1.5"></i> Alerones: ACTIVOS
+                        </button>
+                        <button id="toggle-tuck-btn" onclick="toggleRiderTuck()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold uppercase tracking-wider transition-all">
+                            <i class="fas fa-user-astronaut mr-1.5"></i> Postura: RACING TUCK
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Selectores de Modelo de Moto y Cilindrada -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+                    <div>
+                        <label for="aero-bike-select" class="block text-[11px] font-bold uppercase text-slate-400 mb-1.5">
+                            <i class="fas fa-motorcycle text-red-500 mr-1"></i> Modelo en Túnel de Viento
+                        </label>
+                        <select id="aero-bike-select" onchange="changeAeroBike()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs sm:text-sm font-semibold focus:outline-none focus:border-cyan-500">
+                            <option value="h2r">Kawasaki Ninja H2R (Hiperdeportiva)</option>
+                            <option value="v4r">Ducati Panigale V4 R (MotoGP Replica)</option>
+                            <option value="hayabusa">Suzuki Hayabusa (Sport Touring Aero)</option>
+                            <option value="ls218">Lightning LS-218 (Superbike Eléctrica)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="aero-cc-select" class="block text-[11px] font-bold uppercase text-slate-400 mb-1.5">
+                            <i class="fas fa-tachometer-alt text-cyan-400 mr-1"></i> Configuración de Cilindrada / Motor
+                        </label>
+                        <select id="aero-cc-select" onchange="changeAeroDisplacement()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs sm:text-sm font-semibold focus:outline-none focus:border-cyan-500">
+                            <option value="600">600 cc (Supersport - Máx 265 km/h)</option>
+                            <option value="1000" selected>998 cc (Superbike - Máx 400 km/h)</option>
+                            <option value="1340">1,340 cc (Hyperbike - Máx 340 km/h)</option>
+                            <option value="ev">Motor Eléctrico IPM (Máx 351 km/h)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Lienzo Canvas Responsivo -->
+                <div class="relative bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden">
+                    <canvas id="aero-canvas" class="w-full h-64 sm:h-80 block"></canvas>
+                    
+                    <!-- Telemetría superpuesta -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-slate-900/90 border-t border-slate-800">
+                        <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800/80">
+                            <span class="text-[11px] text-slate-400 block uppercase font-bold">Velocidad Viento</span>
+                            <span id="aero-speed-val" class="font-racing text-lg sm:text-xl font-black text-white">280 km/h</span>
+                        </div>
+                        <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800/80">
+                            <span class="text-[11px] text-slate-400 block uppercase font-bold">Downforce (Carga)</span>
+                            <span id="aero-downforce-val" class="font-racing text-lg sm:text-xl font-black text-cyan-400">39.2 kg</span>
+                        </div>
+                        <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800/80">
+                            <span class="text-[11px] text-slate-400 block uppercase font-bold">Resistencia (Drag)</span>
+                            <span id="aero-drag-val" class="font-racing text-lg sm:text-xl font-black text-amber-400">142 N</span>
+                        </div>
+                        <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800/80">
+                            <span class="text-[11px] text-slate-400 block uppercase font-bold">Coeficiente Cx</span>
+                            <span id="aero-cx-val" class="font-racing text-lg sm:text-xl font-black text-emerald-400">0.29 Cx</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Deslizante del Túnel -->
+                <div class="mt-5 bg-slate-950/70 p-4 rounded-2xl border border-slate-800/80">
+                    <div class="flex justify-between items-center text-xs font-bold mb-2">
+                        <span class="text-slate-300 uppercase"><i class="fas fa-wind text-cyan-400 mr-1.5"></i> Intensidad del Flujo de Aire</span>
+                        <span id="aero-max-label" class="text-cyan-400 font-racing">Límite Motor: 400 km/h</span>
+                    </div>
+                    <input type="range" id="aero-wind-slider" min="50" max="400" value="280" class="w-full accent-cyan-500 cursor-pointer h-2 bg-slate-800 rounded-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Videos en Acción -->
+    <section id="videos" class="py-20 bg-slate-900/60 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-red-500 font-bold text-xs uppercase tracking-widest">Multimedia & Telemetría</span>
+                    <h2 class="font-racing text-3xl sm:text-4xl font-black text-white mt-1">VIDEOS EN ACCIÓN</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">
+                    Selecciona una grabación para reproducir pruebas de velocidad máxima, sonido de escape y récords oficiales en pista.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Reproductor Principal -->
+                <div class="lg:col-span-8 bg-slate-950 rounded-3xl overflow-hidden border border-slate-800 shadow-2xl">
+                    <div class="relative aspect-video bg-black">
+                        <iframe id="main-video-player" class="w-full h-full" src="https://www.youtube.com/embed/BtZnne5INX0?rel=0" title="Kawasaki Ninja H2R 400 km/h" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span id="video-badge" class="px-3 py-1 rounded-full bg-red-600/20 text-red-400 text-xs font-bold border border-red-500/30">RÉCORD MUNDIAL • 400 KM/H</span>
+                            <div class="flex items-center gap-3">
+                                <span id="video-duration" class="text-xs text-slate-400"><i class="far fa-clock mr-1"></i> HD 60FPS</span>
+                                <a id="video-external-link" href="https://www.youtube.com/watch?v=BtZnne5INX0" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-red-400 hover:text-red-300 underline flex items-center gap-1">
+                                    Abrir en YouTube <i class="fas fa-external-link-alt text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <h3 id="video-title" class="font-racing text-xl sm:text-2xl font-bold text-white">Kawasaki Ninja H2R - Récord de 400 km/h en Puente Osman Gazi</h3>
+                        <p id="video-desc" class="text-slate-400 text-sm mt-2 leading-relaxed">
+                            Kenan Sofuoğlu alcanza la marca histórica de 400 km/h en tan solo 26 segundos sobre una Kawasaki Ninja H2R de serie equipada con neumáticos especiales de alta velocidad.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Lista de Reproducción -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h4 class="font-racing text-sm font-bold text-slate-300 uppercase tracking-wider px-1">Lista de Videos</h4>
+                    
+                    <button onclick="changeVideo('BtZnne5INX0', 'Kawasaki Ninja H2R - Récord de 400 km/h', 'Kenan Sofuoğlu alcanza la marca histórica de 400 km/h en tan solo 26 segundos sobre el puente Osman Gazi.', 'RÉCORD MUNDIAL • 400 KM/H', this)" class="video-item w-full text-left p-4 rounded-2xl bg-slate-900 border-2 border-red-500 transition-all flex gap-4 items-center">
+                        <div class="w-16 h-16 rounded-xl bg-red-600/20 flex items-center justify-center shrink-0 text-red-500">
+                            <i class="fas fa-play text-xl"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm text-white line-clamp-1">Kawasaki Ninja H2R - 400 km/h</h5>
+                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Prueba oficial de velocidad máxima en puente cerrado.</p>
+                        </div>
+                    </button>
+
+                    <button onclick="changeVideo('COrAcPrR8yo', 'Ducati Panigale V4 R - Rugido en Circuito', 'El motor Desmosedici Stradale R de 998 cc girando a 16,500 RPM con escape completo Akrapovič de titanio.', 'MOTOGP REPLICA • 335 KM/H', this)" class="video-item w-full text-left p-4 rounded-2xl bg-slate-900/70 hover:bg-slate-900 border border-slate-800 transition-all flex gap-4 items-center">
+                        <div class="w-16 h-16 rounded-xl bg-slate-800 flex items-center justify-center shrink-0 text-slate-300">
+                            <i class="fas fa-play text-xl"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm text-white line-clamp-1">Ducati Panigale V4 R en Pista</h5>
+                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Telemetría y sonido puro del motor V4 italiano.</p>
+                        </div>
+                    </button>
+
+                    <button onclick="changeVideo('TjJ2IbzGTuo', 'Kawasaki H2 vs Lightning LS-218 Eléctrica', 'Duelo de aceleración entre la sobrealimentada Kawasaki H2 y la superbike eléctrica más rápida del mundo.', 'ELÉCTRICA • 351 KM/H', this)" class="video-item w-full text-left p-4 rounded-2xl bg-slate-900/70 hover:bg-slate-900 border border-slate-800 transition-all flex gap-4 items-center">
+                        <div class="w-16 h-16 rounded-xl bg-slate-800 flex items-center justify-center shrink-0 text-slate-300">
+                            <i class="fas fa-play text-xl"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm text-white line-clamp-1">Lightning LS-218 vs Ninja H2</h5>
+                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Aceleración eléctrica instantánea frente a motor sobrealimentado.</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Descargas -->
+    <section id="descargas" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-emerald-400 font-bold text-xs uppercase tracking-widest">Recursos Gratuitos</span>
+                <h2 class="font-racing text-3xl sm:text-4xl font-black text-white mt-2">CENTRO DE DESCARGAS</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">
+                    Descarga directamente fichas técnicas comparativas, ilustraciones vectoriales SVG en alta resolución y guías de mantenimiento deportivo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Descarga 1 -->
+                <div class="bg-slate-900 rounded-3xl p-6 border border-slate-800 flex flex-col justify-between hover:border-emerald-500/40 transition-all">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl mb-5">
+                            <i class="fas fa-file-csv"></i>
+                        </div>
+                        <h3 class="font-racing font-bold text-lg text-white">Tabla Comparativa Oficial 2026</h3>
+                        <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                            Archivo CSV estructurado con velocidad máxima, potencia (HP), torque (Nm), peso en seco y relación peso-potencia de las top 10 superbikes.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-mono">CSV • 45 KB</span>
+                        <button onclick="downloadTechnicalCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all flex items-center gap-2">
+                            <i class="fas fa-download"></i> Descargar CSV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Descarga 2 -->
+                <div class="bg-slate-900 rounded-3xl p-6 border border-slate-800 flex flex-col justify-between hover:border-blue-500/40 transition-all">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 text-xl mb-5">
+                            <i class="fas fa-vector-square"></i>
+                        </div>
+                        <h3 class="font-racing font-bold text-lg text-white">Ilustración Vectorial H2R</h3>
+                        <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                            Gráfico vectorial escalable (SVG) sin pérdida de calidad de la silueta aerodinámica, ideal para fondos de pantalla o impresión de pósters.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-mono">SVG • Vectorial</span>
+                        <button onclick="downloadPosterSVG()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all flex items-center gap-2">
+                            <i class="fas fa-download"></i> Descargar SVG
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Descarga 3 -->
+                <div class="bg-slate-900 rounded-3xl p-6 border border-slate-800 flex flex-col justify-between hover:border-red-500/40 transition-all">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 text-xl mb-5">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3 class="font-racing font-bold text-lg text-white">Guía de Seguridad en Circuito</h3>
+                        <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                            Manual de texto completo sobre equipamiento obligatorio (certificación FIM), presión de neumáticos slick y técnicas de frenado extremo.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-mono">TXT • Guía Rápida</span>
+                        <button onclick="downloadSafetyGuide()" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition-all flex items-center gap-2">
+                            <i class="fas fa-download"></i> Descargar Guía
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Ayuda y Soporte -->
+    <section id="ayuda" class="py-20 bg-slate-900/70 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Preguntas Frecuentes (FAQ) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="text-red-500 font-bold text-xs uppercase tracking-widest">Soporte & Conocimiento</span>
+                        <h2 class="font-racing text-3xl font-black text-white mt-1">SECCIÓN DE AYUDA</h2>
+                        <p class="text-slate-400 text-sm mt-2">Resuelve tus dudas sobre normativas, homologación y funcionamiento de nuestra plataforma.</p>
+                    </div>
+
+                    <div class="space-y-3" id="faq-container">
+                        <!-- FAQ 1 -->
+                        <div class="bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden">
+                            <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base text-white hover:text-red-400 transition-colors">
+                                <span>¿Cuál es la diferencia entre una moto de pista y una homologada?</span>
+                                <i class="fas fa-chevron-down text-slate-500 transition-transform duration-200"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-4 text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+                                Las motos homologadas para calle (como la Kawasaki Ninja H2 o Ducati Panigale V4) cuentan con luces, espejos, catalizador y limitadores electrónicos (usualmente a 299 km/h por el pacto de caballeros). Las versiones de pista como la Ninja H2R eliminan estas restricciones para superar los 400 km/h.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden">
+                            <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base text-white hover:text-red-400 transition-colors">
+                                <span>¿Cómo puedo descargar las fichas técnicas y vectores?</span>
+                                <i class="fas fa-chevron-down text-slate-500 transition-transform duration-200"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-4 text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+                                Dirígete a la sección "Centro de Descargas" en esta misma página y pulsa cualquiera de los botones de descarga. Los archivos se generarán automáticamente en tu dispositivo sin necesidad de registro.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden">
+                            <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base text-white hover:text-red-400 transition-colors">
+                                <span>¿Qué neumáticos se requieren para superar los 350 km/h?</span>
+                                <i class="fas fa-chevron-down text-slate-500 transition-transform duration-200"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-4 text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+                                A más de 350 km/h la fuerza centrífuga puede deformar o destruir un neumático convencional. Se requieren neumáticos compuestos especiales con código de velocidad (W) o slicks reforzados de competición calentados previamente con mantas térmicas a 80°C.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de Consulta Directa -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-950 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl">
+                        <h3 class="font-racing font-bold text-xl text-white mb-2">¿Necesitas Asistencia Técnica?</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm mb-6">Envíanos tu consulta sobre algún modelo específico o reporta un problema con las descargas.</p>
+                        
+                        <form id="help-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Tu Nombre</label>
+                                <input type="text" required placeholder="Ej. Carlos Sainz" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm focus:outline-none focus:border-red-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Tema de Ayuda</label>
+                                <select class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm focus:outline-none focus:border-red-500">
+                                    <option value="specs">Consulta sobre Especificaciones</option>
+                                    <option value="downloads">Problema con Descargas</option>
+                                    <option value="suggest">Sugerir una Motocicleta</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Mensaje</label>
+                                <textarea rows="3" required placeholder="Escribe aquí tu pregunta..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm focus:outline-none focus:border-red-500"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm uppercase tracking-wider transition-all shadow-lg shadow-red-600/20">
+                                <i class="fas fa-paper-plane mr-2"></i> Enviar Consulta
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-bolt text-red-500"></i>
+                <span class="font-racing font-bold text-white tracking-wider">HYPERBIKES</span>
+            </div>
+            <p class="text-slate-500 text-xs text-center">
+                © 2026 HyperBikes Enciclopedia de Velocidad. Conduce siempre con precaución y equipo certificado.
+            </p>
+            <div class="flex space-x-4 text-slate-400">
+                <a href="#inicio" class="hover:text-white transition-colors text-xs font-bold uppercase">Subir <i class="fas fa-arrow-up ml-1"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detalles Técnicos -->
+    <div id="bike-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+            <span id="modal-category" class="px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-bold uppercase">Categoría</span>
+            <h3 id="modal-title" class="font-racing text-2xl font-black text-white mt-3">Nombre Moto</h3>
+            <p id="modal-desc" class="text-slate-300 text-sm mt-3 leading-relaxed">Descripción detallada.</p>
+            
+            <div class="grid grid-cols-2 gap-4 mt-6 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+                <div>
+                    <span class="text-xs text-slate-500 block">Velocidad Máxima</span>
+                    <span id="modal-speed" class="font-racing text-lg font-bold text-red-500">400 km/h</span>
+                </div>
+                <div>
+                    <span class="text-xs text-slate-500 block">Potencia</span>
+                    <span id="modal-hp" class="font-racing text-lg font-bold text-white">310 HP</span>
+                </div>
+                <div>
+                    <span class="text-xs text-slate-500 block">Motor</span>
+                    <span id="modal-engine" class="text-sm font-semibold text-slate-200">998cc Supercharged</span>
+                </div>
+                <div>
+                    <span class="text-xs text-slate-500 block">0 - 100 km/h</span>
+                    <span id="modal-accel" class="text-sm font-semibold text-emerald-400">2.5 seg</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactivo -->
+    <script>
+        // Base de datos de motocicletas comerciales más rápidas disponibles en el mercado
+        const motorcycles = [
+            {
+                id: 1,
+                name: "Kawasaki Ninja H2 Carbon",
+                category: "calle",
+                categoryLabel: "Mercado • Calle",
+                speed: "337 km/h",
+                hp: "231 HP",
+                engine: "998cc 4 Cil. Sobrealimentado",
+                accel: "2.6 seg",
+                color: "#22c55e",
+                image: "https://images.unsplash.com/photo-1615172282427-9a57ef2d142e?auto=format&fit=crop&w=800&q=80",
+                desc: "Versión comercial homologada de la legendaria H2. Equipada con compresor centrífugo, carenado superior en fibra de carbono y pintura autorreparable."
+            },
+            {
+                id: 2,
+                name: "Ducati Panigale V4 R",
+                category: "calle",
+                categoryLabel: "Mercado • Calle",
+                speed: "335 km/h",
+                hp: "240.5 HP",
+                engine: "998cc Desmosedici Stradale R",
+                accel: "2.6 seg",
+                color: "#ef4444",
+                image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80",
+                desc: "Disponible en concesionarios con tecnología derivada de MotoGP. Con escape de competición alcanza 240.5 caballos de fuerza y 172 kg en seco."
+            },
+            {
+                id: 3,
+                name: "BMW M 1000 RR",
+                category: "calle",
+                categoryLabel: "Mercado • Calle",
+                speed: "314 km/h",
+                hp: "212 HP",
+                engine: "999cc ShiftCam 4 Cilindros",
+                accel: "2.7 seg",
+                color: "#38bdf8",
+                image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80",
+                desc: "La superbike comercial más radical de BMW Motorrad. Incluye alerones de fibra de carbono M, llantas de carbono y frenos M de competición."
+            },
+            {
+                id: 4,
+                name: "Yamaha YZF-R1M",
+                category: "pista",
+                categoryLabel: "Mercado • Track Spec",
+                speed: "299 km/h",
+                hp: "200 HP",
+                engine: "998cc Crossplane CP4",
+                accel: "2.7 seg",
+                color: "#3b82f6",
+                image: "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&w=800&q=80",
+                desc: "Equipada con suspensión electrónica Öhlins Racing ERS, carrocería completa de fibra de carbono y unidad de telemetría GPS integrada."
+            },
+            {
+                id: 5,
+                name: "Aprilia RSV4 Factory 1100",
+                category: "calle",
+                categoryLabel: "Mercado • Calle",
+                speed: "305 km/h",
+                hp: "217 HP",
+                engine: "1,099cc V4 a 65°",
+                accel: "2.7 seg",
+                color: "#a855f7",
+                image: "https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=800&q=80",
+                desc: "Icono italiano de producción con apéndices aerodinámicos integrados de doble pared y electrónica APRC derivada directamente del mundial de Superbikes."
+            },
+            {
+                id: 6,
+                name: "Energica Ego+ RS (Eléctrica)",
+                category: "electrica",
+                categoryLabel: "Mercado • Eléctrica",
+                speed: "241 km/h",
+                hp: "171 HP",
+                engine: "Motor Síncrono EMCE Refrigerado",
+                accel: "2.6 seg",
+                color: "#f59e0b",
+                image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80",
+                desc: "Superbike 100% eléctrica disponible comercialmente con 215 Nm de par motor instantáneo y carga rápida DC en menos de 40 minutos."
+            }
+        ];
+
+        // Generar contenedor de fotografía real de motocicleta en el mercado con respaldo automático
+        function getBikeCardImage(bike) {
+            const safeName = encodeURIComponent(bike.name);
+            return `
+            <div class="relative w-full h-44 rounded-xl overflow-hidden bg-slate-900">
+                <img 
+                    src="${bike.image}" 
+                    alt="${bike.name}" 
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='https://placehold.co/800x450/0f172a/ef4444?text=${safeName}';"
+                    class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+            </div>`;
+        }
+
+        // Renderizar tarjetas de motos
+        function renderBikes(filter = 'all') {
+            const grid = document.getElementById('bikes-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? motorcycles 
+                : motorcycles.filter(b => b.category === filter);
+
+            filtered.forEach(bike => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-950 rounded-3xl p-6 border border-slate-800 hover:border-slate-600 transition-all flex flex-col justify-between group";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-900 border border-slate-700 text-slate-300">
+                                ${bike.categoryLabel}
+                            </span>
+                            <span class="font-racing font-black text-lg text-red-500">${bike.speed}</span>
+                        </div>
+                        <div class="my-3">
+                            ${getBikeCardImage(bike)}
+                        </div>
+                        <h3 class="font-racing font-bold text-xl text-white mt-2">${bike.name}</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm mt-2 line-clamp-2">${bike.desc}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                        <div class="text-xs">
+                            <span class="text-slate-500 block">Potencia</span>
+                            <span class="font-bold text-white">${bike.hp}</span>
+                        </div>
+                        <button onclick="openModal(${bike.id})" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-red-600 text-white text-xs font-bold border border-slate-700 hover:border-red-500 transition-all">
+                            Ficha Técnica <i class="fas fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Inicializar catálogo y filtros
+        renderBikes();
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-red-600', 'text-white');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.remove('bg-slate-800', 'text-slate-300');
+                btn.classList.add('bg-red-600', 'text-white');
+                renderBikes(btn.dataset.filter);
+            });
+        });
+
+        // Simulador de aceleración en Hero
+        const throttleSlider = document.getElementById('throttle-slider');
+        const speedReadout = document.getElementById('speed-readout');
+        throttleSlider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            speedReadout.textContent = `${val} KM/H`;
+            if (val > 300) {
+                speedReadout.className = "font-racing text-red-500 text-sm animate-pulse";
+            } else {
+                speedReadout.className = "font-racing text-emerald-400 text-sm";
+            }
+        });
+
+        // Cambiar video en la sección multimedia
+        function changeVideo(videoId, title, desc, badge, btnElement) {
+            document.getElementById('main-video-player').src = `https://www.youtube.com/embed/${videoId}?rel=0`;
+            document.getElementById('video-external-link').href = `https://www.youtube.com/watch?v=${videoId}`;
+            document.getElementById('video-title').textContent = title;
+            document.getElementById('video-desc').textContent = desc;
+            document.getElementById('video-badge').textContent = badge;
+
+            document.querySelectorAll('.video-item').forEach(item => {
+                item.classList.remove('border-2', 'border-red-500', 'bg-slate-900');
+                item.classList.add('border', 'border-slate-800', 'bg-slate-900/70');
+            });
+            btnElement.classList.remove('border', 'border-slate-800', 'bg-slate-900/70');
+            btnElement.classList.add('border-2', 'border-red-500', 'bg-slate-900');
+        }
+
+        // Sistema de Notificaciones Toast
+        function showToast(title, message, iconClass = 'fas fa-check-circle text-emerald-400') {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            document.getElementById('toast-icon').innerHTML = `<i class="${iconClass}"></i>`;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // Funciones de Descarga Real de Archivos
+        function triggerFileDownload(filename, content, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadTechnicalCSV() {
+            let csv = "Modelo,Categoria,Velocidad Maxima,Potencia,Motor,0-100 km/h\n";
+            motorcycles.forEach(m => {
+                csv += `"${m.name}","${m.categoryLabel}","${m.speed}","${m.hp}","${m.engine}","${m.accel}"\n`;
+            });
+            triggerFileDownload("HyperBikes_Comparativa_2026.csv", csv, "text/csv;charset=utf-8;");
+            showToast("Descarga Iniciada", "Se ha descargado HyperBikes_Comparativa_2026.csv");
+        }
+
+        function downloadPosterSVG() {
+            const svgContent = `<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="400" fill="#090d16"/>
+                <text x="50" y="70" fill="#ef4444" font-family="sans-serif" font-weight="bold" font-size="32">HYPERBIKES - NINJA H2R SPEC (400 KM/H)</text>
+                <circle cx="220" cy="280" r="65" fill="none" stroke="#ef4444" stroke-width="10"/>
+                <circle cx="580" cy="280" r="65" fill="none" stroke="#ef4444" stroke-width="10"/>
+                <path d="M 180 180 L 320 195 L 420 140 L 550 180 L 500 250 L 300 250 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
+            </svg>`;
+            triggerFileDownload("Ilustracion_Superbike_H2R.svg", svgContent, "image/svg+xml");
+            showToast("Vector Descargado", "Ilustración SVG lista para usar.");
+        }
+
+        function downloadSafetyGuide() {
+            const guideText = `GUÍA DE SEGURIDAD EN CIRCUITO - HYPERBIKES\n==========================================\n1. Equipamiento Obligatorio: Casco con certificación FIM, mono de cuero de una pieza con airbag electrónico, guantes con protección de escafoides y botas de caña alta.\n2. Neumáticos: Verificar presión en frío antes de rodar y usar calentadores a 80°C durante al menos 45 minutos.\n3. Frenado: A más de 300 km/h la resistencia aerodinámica ayuda a frenar; mantén el cuerpo erguido al iniciar la frenada antes de tumbar.`;
+            triggerFileDownload("Guia_Seguridad_Circuito.txt", guideText, "text/plain;charset=utf-8;");
+            showToast("Guía Descargada", "Manual de seguridad guardado en tu equipo.");
+        }
+
+        // Modal de Ficha Técnica
+        function openModal(id) {
+            const bike = motorcycles.find(b => b.id === id);
+            if (!bike) return;
+            document.getElementById('modal-category').textContent = bike.categoryLabel;
+            document.getElementById('modal-title').textContent = bike.name;
+            document.getElementById('modal-desc').textContent = bike.desc;
+            document.getElementById('modal-speed').textContent = bike.speed;
+            document.getElementById('modal-hp').textContent = bike.hp;
+            document.getElementById('modal-engine').textContent = bike.engine;
+            document.getElementById('modal-accel').textContent = bike.accel;
+            document.getElementById('bike-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('bike-modal').classList.add('hidden');
+        }
+
+        // Acordeón FAQ en Sección Ayuda
+        document.querySelectorAll('.faq-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // Formulario de Ayuda
+        document.getElementById('help-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.reset();
+            showToast("Consulta Enviada", "Nuestro equipo técnico responderá tu solicitud en breve.");
+        });
+
+        // Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ==========================================
+        // SIMULADOR ANIMADO DE AERODINÁMICA (CANVAS)
+        // ==========================================
+        const aeroCanvas = document.getElementById('aero-canvas');
+        const aeroCtx = aeroCanvas.getContext('2d');
+        const windSlider = document.getElementById('aero-wind-slider');
+
+        // Perfiles aerodinámicos por modelo de moto
+        const aeroBikeProfiles = {
+            h2r: { name: "Kawasaki Ninja H2R", baseCx: 0.27, downforceBase: 48, accent: "#22c55e", defaultCC: "1000" },
+            v4r: { name: "Ducati Panigale V4 R", baseCx: 0.28, downforceBase: 42, accent: "#ef4444", defaultCC: "1000" },
+            hayabusa: { name: "Suzuki Hayabusa", baseCx: 0.25, downforceBase: 30, accent: "#f59e0b", defaultCC: "1340" },
+            ls218: { name: "Lightning LS-218", baseCx: 0.26, downforceBase: 36, accent: "#3b82f6", defaultCC: "ev" }
+        };
+
+        // Límites de velocidad según cilindrada
+        const displacementLimits = {
+            "600": { maxSpeed: 265, label: "600 cc (Supersport)", powerBonus: 0.85 },
+            "1000": { maxSpeed: 400, label: "998 cc (Superbike)", powerBonus: 1.0 },
+            "1340": { maxSpeed: 340, label: "1,340 cc (Hyperbike)", powerBonus: 1.12 },
+            "ev": { maxSpeed: 351, label: "Motor Eléctrico IPM", powerBonus: 1.05 }
+        };
+
+        let aeroState = {
+            bikeKey: 'h2r',
+            ccKey: '1000',
+            speed: 280,
+            winglets: true,
+            tucked: true,
+            wheelAngle: 0,
+            particles: []
+        };
+
+        // Cambiar modelo de moto en el túnel
+        function changeAeroBike() {
+            const selectedBike = document.getElementById('aero-bike-select').value;
+            aeroState.bikeKey = selectedBike;
+            const profile = aeroBikeProfiles[selectedBike];
+            document.getElementById('aero-cc-select').value = profile.defaultCC;
+            changeAeroDisplacement();
+        }
+
+        // Cambiar cilindrada y recalibrar velocidad máxima del deslizador
+        function changeAeroDisplacement() {
+            const selectedCC = document.getElementById('aero-cc-select').value;
+            aeroState.ccKey = selectedCC;
+            const limit = displacementLimits[selectedCC];
+
+            windSlider.max = limit.maxSpeed;
+            if (aeroState.speed > limit.maxSpeed) {
+                aeroState.speed = limit.maxSpeed;
+                windSlider.value = limit.maxSpeed;
+            }
+            document.getElementById('aero-max-label').textContent = `Límite ${limit.label}: ${limit.maxSpeed} km/h`;
+            updateAeroMetrics();
+        }
+
+        // Ajustar resolución del canvas de forma responsiva
+        function resizeAeroCanvas() {
+            const rect = aeroCanvas.getBoundingClientRect();
+            aeroCanvas.width = rect.width * window.devicePixelRatio;
+            aeroCanvas.height = rect.height * window.devicePixelRatio;
+            aeroCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        }
+
+        // Inicializar partículas de viento
+        function initParticles() {
+            aeroState.particles = [];
+            const width = aeroCanvas.getBoundingClientRect().width || 800;
+            const height = aeroCanvas.getBoundingClientRect().height || 300;
+            for (let i = 0; i < 65; i++) {
+                aeroState.particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * (height - 25),
+                    length: 25 + Math.random() * 45,
+                    speedFactor: 0.85 + Math.random() * 0.35,
+                    color: Math.random() > 0.3 ? '#38bdf8' : '#ef4444'
+                });
+            }
+        }
+
+        // Actualizar métricas físicas calculadas
+        function updateAeroMetrics() {
+            const v = aeroState.speed;
+            const vRatio = v / 300;
+            const profile = aeroBikeProfiles[aeroState.bikeKey];
+            const disp = displacementLimits[aeroState.ccKey];
+
+            // Downforce crece cuadráticamente con la velocidad
+            const baseDownforce = aeroState.winglets ? profile.downforceBase : 12;
+            const downforce = (baseDownforce * Math.pow(vRatio, 2)).toFixed(1);
+
+            // Coeficiente aerodinámico según modelo, postura y alerones
+            let cx = aeroState.tucked ? profile.baseCx : (profile.baseCx + 0.09);
+            if (aeroState.winglets) cx += 0.02;
+
+            // Resistencia aerodinámica (Drag) en Newtons
+            const drag = Math.round(165 * cx * 3.2 * disp.powerBonus * Math.pow(vRatio, 2));
+
+            document.getElementById('aero-speed-val').textContent = `${v} km/h`;
+            document.getElementById('aero-downforce-val').textContent = `${downforce} kg`;
+            document.getElementById('aero-drag-val').textContent = `${drag} N`;
+            document.getElementById('aero-cx-val').textContent = `${cx.toFixed(2)} Cx`;
+        }
+
+        function toggleWinglets() {
+            aeroState.winglets = !aeroState.winglets;
+            const btn = document.getElementById('toggle-winglets-btn');
+            if (aeroState.winglets) {
+                btn.innerHTML = '<i class="fas fa-fighter-jet mr-1.5"></i> Alerones: ACTIVOS';
+                btn.className = 'px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-cyan-600/20';
+            } else {
+                btn.innerHTML = '<i class="fas fa-ban mr-1.5"></i> Alerones: DESACTIVADOS';
+                btn.className = 'px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700 text-xs font-bold uppercase tracking-wider transition-all';
+            }
+            updateAeroMetrics();
+        }
+
+        function toggleRiderTuck() {
+            aeroState.tucked = !aeroState.tucked;
+            const btn = document.getElementById('toggle-tuck-btn');
+            if (aeroState.tucked) {
+                btn.innerHTML = '<i class="fas fa-user-astronaut mr-1.5"></i> Postura: RACING TUCK';
+            } else {
+                btn.innerHTML = '<i class="fas fa-user mr-1.5"></i> Postura: ERGUIDO';
+            }
+            updateAeroMetrics();
+        }
+
+        windSlider.addEventListener('input', (e) => {
+            aeroState.speed = parseInt(e.target.value, 10);
+            updateAeroMetrics();
+        });
+
+        // Dibujar motocicleta, piloto y vectores en el túnel
+        function drawWindTunnel() {
+            const width = aeroCanvas.getBoundingClientRect().width;
+            const height = aeroCanvas.getBoundingClientRect().height;
+            aeroCtx.clearRect(0, 0, width, height);
+
+            // Cuadrícula de fondo del túnel de viento
+            aeroCtx.strokeStyle = 'rgba(30, 41, 59, 0.5)';
+            aeroCtx.lineWidth = 1;
+            const gridOffset = (aeroState.wheelAngle * 18) % 30;
+            for (let x = -gridOffset; x < width; x += 30) {
+                aeroCtx.beginPath();
+                aeroCtx.moveTo(x, 0);
+                aeroCtx.lineTo(x, height);
+                aeroCtx.stroke();
+            }
+            for (let y = 0; y < height; y += 30) {
+                aeroCtx.beginPath();
+                aeroCtx.moveTo(0, y);
+                aeroCtx.lineTo(width, y);
+                aeroCtx.stroke();
+            }
+
+            // Centro de la moto en el canvas
+            const cx = width * 0.5;
+            const groundY = height - 28;
+            // Efecto sutil de compresión de suspensión por downforce
+            const suspensionDrop = aeroState.winglets ? (aeroState.speed / 400) * 5 : 0;
+
+            // Suelo / Asfalto en movimiento
+            aeroCtx.strokeStyle = '#334155';
+            aeroCtx.lineWidth = 3;
+            aeroCtx.beginPath();
+            aeroCtx.moveTo(0, groundY);
+            aeroCtx.lineTo(width, groundY);
+            aeroCtx.stroke();
+
+            // Animación de rotación de ruedas
+            aeroState.wheelAngle += (aeroState.speed / 1200);
+
+            function drawWheel(wx, wy) {
+                aeroCtx.save();
+                aeroCtx.translate(wx, wy);
+                aeroCtx.rotate(aeroState.wheelAngle);
+                // Neumático
+                aeroCtx.beginPath();
+                aeroCtx.arc(0, 0, 30, 0, Math.PI * 2);
+                aeroCtx.fillStyle = '#090d16';
+                aeroCtx.fill();
+                aeroCtx.lineWidth = 7;
+                aeroCtx.strokeStyle = '#1e293b';
+                aeroCtx.stroke();
+                // Radios girando
+                aeroCtx.strokeStyle = '#ef4444';
+                aeroCtx.lineWidth = 2;
+                for (let i = 0; i < 4; i++) {
+                    aeroCtx.rotate(Math.PI / 2);
+                    aeroCtx.beginPath();
+                    aeroCtx.moveTo(-20, 0);
+                    aeroCtx.lineTo(20, 0);
+                    aeroCtx.stroke();
+                }
+                aeroCtx.restore();
+            }
+
+            drawWheel(cx - 85, groundY - 30);
+            drawWheel(cx + 85, groundY - 30);
+
+            // Chasis y carenado (con compresión de suspensión)
+            const bodyY = groundY - 30 + suspensionDrop;
+            const bikeAccent = aeroBikeProfiles[aeroState.bikeKey].accent;
+            aeroCtx.save();
+            // Horquilla delantera
+            aeroCtx.strokeStyle = '#eab308';
+            aeroCtx.lineWidth = 5;
+            aeroCtx.beginPath();
+            aeroCtx.moveTo(cx + 45, bodyY - 52);
+            aeroCtx.lineTo(cx + 85, groundY - 30);
+            aeroCtx.stroke();
+
+            // Carenado aerodinámico adaptado al modelo seleccionado
+            aeroCtx.fillStyle = '#1e293b';
+            aeroCtx.strokeStyle = bikeAccent;
+            aeroCtx.lineWidth = 2.5;
+            aeroCtx.beginPath();
+            aeroCtx.moveTo(cx - 105, bodyY - 42);
+            aeroCtx.lineTo(cx - 45, bodyY - 36);
+            aeroCtx.lineTo(cx - 10, bodyY - 56);
+            aeroCtx.lineTo(cx + 45, bodyY - 55);
+            aeroCtx.lineTo(cx + (aeroState.bikeKey === 'hayabusa' ? 92 : 80), bodyY - 32);
+            aeroCtx.lineTo(cx + 55, bodyY - 5);
+            aeroCtx.lineTo(cx - 35, bodyY - 5);
+            aeroCtx.closePath();
+            aeroCtx.fill();
+            aeroCtx.stroke();
+
+            // Cúpula transparente
+            aeroCtx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+            aeroCtx.beginPath();
+            aeroCtx.moveTo(cx + 32, bodyY - 55);
+            aeroCtx.quadraticCurveTo(cx + 55, bodyY - 75, cx + 72, bodyY - 42);
+            aeroCtx.fill();
+
+            // Piloto (Postura acoplada vs erguida)
+            aeroCtx.fillStyle = '#cbd5e1';
+            aeroCtx.beginPath();
+            if (aeroState.tucked) {
+                // Casco acoplado tras cúpula
+                aeroCtx.arc(cx + 22, bodyY - 65, 11, 0, Math.PI * 2);
+                aeroCtx.fill();
+                // Espalda aerodinámica
+                aeroCtx.strokeStyle = '#94a3b8';
+                aeroCtx.lineWidth = 10;
+                aeroCtx.lineCap = 'round';
+                aeroCtx.beginPath();
+                aeroCtx.moveTo(cx + 15, bodyY - 62);
+                aeroCtx.quadraticCurveTo(cx - 15, bodyY - 66, cx - 42, bodyY - 42);
+                aeroCtx.stroke();
+            } else {
+                // Casco erguido (mayor resistencia)
+                aeroCtx.arc(cx + 2, bodyY - 92, 11, 0, Math.PI * 2);
+                aeroCtx.fill();
+                aeroCtx.strokeStyle = '#f59e0b';
+                aeroCtx.lineWidth = 10;
+                aeroCtx.lineCap = 'round';
+                aeroCtx.beginPath();
+                aeroCtx.moveTo(cx, bodyY - 82);
+                aeroCtx.lineTo(cx - 35, bodyY - 42);
+                aeroCtx.stroke();
+            }
+
+            // Alerones (Winglets) y Flecha de Downforce
+            if (aeroState.winglets) {
+                aeroCtx.fillStyle = '#38bdf8';
+                aeroCtx.beginPath();
+                aeroCtx.moveTo(cx + 42, bodyY - 38);
+                aeroCtx.lineTo(cx + 76, bodyY - 43);
+                aeroCtx.lineTo(cx + 68, bodyY - 30);
+                aeroCtx.closePath();
+                aeroCtx.fill();
+
+                // Flecha amarilla pulsante de carga descendente
+                const arrowLen = 18 + (aeroState.speed / 400) * 24;
+                aeroCtx.strokeStyle = '#facc15';
+                aeroCtx.fillStyle = '#facc15';
+                aeroCtx.lineWidth = 3;
+                aeroCtx.beginPath();
+                aeroCtx.moveTo(cx + 62, bodyY - 65 - arrowLen);
+                aeroCtx.lineTo(cx + 62, bodyY - 48);
+                aeroCtx.stroke();
+                aeroCtx.beginPath();
+                aeroCtx.moveTo(cx + 62, bodyY - 44);
+                aeroCtx.lineTo(cx + 56, bodyY - 54);
+                aeroCtx.lineTo(cx + 68, bodyY - 54);
+                aeroCtx.closePath();
+                aeroCtx.fill();
+            }
+            aeroCtx.restore();
+
+            // Dibujar y animar líneas de flujo de aire (de derecha a izquierda)
+            const velocityPx = (aeroState.speed / 22);
+            aeroState.particles.forEach(p => {
+                p.x -= velocityPx * p.speedFactor;
+                if (p.x + p.length < 0) {
+                    p.x = width + 20;
+                    p.y = 15 + Math.random() * (groundY - 25);
+                }
+
+                // Desviación aerodinámica alrededor de la moto
+                let deflectY = 0;
+                const distX = p.x - cx;
+                if (Math.abs(distX) < 130 && p.y > bodyY - 105 && p.y < groundY) {
+                    const curve = Math.cos((distX / 130) * (Math.PI / 2));
+                    const liftHeight = aeroState.tucked ? 32 : 55;
+                    deflectY = -curve * liftHeight;
+                }
+ aeroCtx.strokeStyle = p.color;
+                aeroCtx.globalAlpha = 0.65;
+                aeroCtx.lineWidth = 2;
+                aeroCtx.beginPath();
+                aeroCtx.moveTo(p.x, p.y + deflectY);
+                aeroCtx.quadraticCurveTo(
+                    p.x + p.length * 0.5,
+                    p.y + deflectY * 1.15,
+                    p.x + p.length,
+                    p.y + deflectY * 0.6
+                );
+                aeroCtx.stroke();
+                aeroCtx.globalAlpha = 1;
+            });
+
+            requestAnimationFrame(drawWindTunnel);
+        }
+
+        // Iniciar simulador al cargar la ventana
+        window.addEventListener('resize', resizeAeroCanvas);
+        window.onload = function() {
+            resizeAeroCanvas();
+            initParticles();
+            updateAeroMetrics();
+            drawWindTunnel();
+        };
+    </script>
+</body>
+</html>
